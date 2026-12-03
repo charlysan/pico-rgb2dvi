@@ -5447,7 +5447,7 @@
 		)
 		(uuid "cc80499c-7978-4815-b8e4-8651fc55645e")
 	)
-	(text "SCART INPUT"
+	(text "DE15 INPUT"
 		(exclude_from_sim no)
 		(at 28.702 18.288 0)
 		(effects
