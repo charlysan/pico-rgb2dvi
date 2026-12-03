@@ -1,0 +1,3 @@
+rev. A2:
+- Fix swapped labels for C57 and R64
+- Add missing thermal relief for C6 and C7 (by resizing u2gnd gnd zone) 
