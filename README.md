@@ -8,7 +8,7 @@ samples with PIO, maps them to colours through quantization tables, and
 re-emits the picture as DVI using [PicoDVI](https://github.com/Wren6991/PicoDVI).
 
 <p align="center">
-  <img width="60%" src="./docs/img/pcb_01.jpg">
+  <img width="60%" src="./docs/img/pcb_3d.jpg">
 </p>
 
 

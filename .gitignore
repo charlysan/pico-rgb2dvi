@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+.DS_Store
+*.pdf
+.claude/
+dist/
+build/
+build-docker*/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.map
+*.dis
+scratch/
+.cache
+hardware/.history
