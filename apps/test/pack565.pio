@@ -1,0 +1,32 @@
+; Path B experiment: one line packed to RGB565 by the PIO (linecap.pio framing).
+
+.program pack565
+
+.define public HS  18
+.define public VS  19
+.define public CLK 20
+
+    pull block
+    mov x, osr              ; line - 1
+    pull block
+    mov y, osr              ; pixels - 1
+    wait 0 pin VS
+    wait 1 pin VS
+hsync:
+    wait 1 pin HS
+    wait 0 pin HS
+    jmp x-- hsync
+pixel:
+    wait 1 pin CLK
+    wait 0 pin CLK
+    mov x, pins
+    mov osr, x
+    out null, 13
+    in osr, 5               ; R5..R1
+    mov osr, x
+    out null, 6
+    in osr, 6               ; G5..G0
+    mov osr, x
+    out null, 1
+    in osr, 5               ; B5..B1, autopush at 16
+    jmp y-- pixel

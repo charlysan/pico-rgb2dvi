@@ -1,0 +1,24 @@
+; One line of pixels, pins from in_base = GP0, read on the DATACLK falling edge.
+
+.program linecap
+
+.define public HS  18
+.define public VS  19
+.define public CLK 20
+
+    pull block
+    mov x, osr              ; line - 1
+    pull block
+    mov y, osr              ; pixels - 1
+public vsync:
+    wait 0 pin VS
+    wait 1 pin VS           ; VSOUT trailing edge: the next line is line 1, as in livecap
+public hsync:
+    wait 1 pin HS
+    wait 0 pin HS           ; HSOUT leading edge: the next line starts
+    jmp x-- hsync
+public pixels:
+    wait 1 pin CLK
+    wait 0 pin CLK
+    in pins, 20             ; autopush: R << 12 | G << 6 | B, HSOUT bit 18, VSOUT bit 19
+    jmp y-- pixels

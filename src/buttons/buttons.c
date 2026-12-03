@@ -1,0 +1,97 @@
+#include "pico/stdlib.h"
+#include "board.h"
+#include "buttons.h"
+
+#define LOCKOUT_US 50000
+#define LONG_US    600000
+#define DELAY_US   400000
+#define REPEAT_US  100000
+#define COMBO_US   2000000
+
+enum { UP, DOWN, ENTER, NBTN };
+
+static const uint pins[NBTN] = { PIN_BTN_UP, PIN_BTN_DOWN, PIN_BTN_ENTER };
+
+static bool     down[NBTN];
+static uint64_t changed[NBTN];
+static uint64_t next_repeat[NBTN];
+static bool     long_sent;
+static bool     enter_used;
+static uint     combo;
+static uint64_t combo_start;
+static bool     combo_fired;
+
+void buttons_init(void)
+{
+    for (uint i = 0; i < NBTN; i++) {
+        gpio_init(pins[i]);
+        gpio_set_dir(pins[i], GPIO_IN);
+        gpio_pull_up(pins[i]);
+    }
+}
+
+void buttons_raw(bool *up, bool *dn, bool *enter)
+{
+    *up    = !gpio_get(PIN_BTN_UP);
+    *dn    = !gpio_get(PIN_BTN_DOWN);
+    *enter = !gpio_get(PIN_BTN_ENTER);
+}
+
+// While ENTER is down, UP/DOWN are part of a combination; UP + DOWN fires at once.
+uint buttons_poll(void)
+{
+    const uint64_t now = time_us_64();
+    uint ev = 0;
+
+    for (uint i = 0; i < NBTN; i++) {
+        const bool d = !gpio_get(pins[i]);
+        if (d != down[i] && now - changed[i] >= LOCKOUT_US) {
+            down[i]    = d;
+            changed[i] = now;
+            if (i == ENTER) {
+                if (d) {
+                    enter_used = down[UP] || down[DOWN];
+                } else {
+                    if (!long_sent && !enter_used) ev |= EV_ENTER;
+                    long_sent = false;
+                    next_repeat[UP] = next_repeat[DOWN] = now + DELAY_US;
+                }
+            } else if (d) {
+                if (down[ENTER])                 enter_used = true;
+                else if (!(down[UP] && down[DOWN])) ev |= i == UP ? EV_UP : EV_DOWN;
+                next_repeat[i] = now + DELAY_US;
+            }
+        } else if (down[i]) {
+            if (i == ENTER) {
+                if (!long_sent && !enter_used && now - changed[i] >= LONG_US) {
+                    ev |= EV_BACK;
+                    long_sent = true;
+                }
+            } else if (!down[ENTER] && !(down[UP] && down[DOWN]) && now >= next_repeat[i]) {
+                ev |= i == UP ? EV_UP : EV_DOWN;
+                next_repeat[i] = now + REPEAT_US;
+            }
+        }
+    }
+
+    const uint c = !down[ENTER] ? (down[UP] && down[DOWN] ? BUTTONS_COMBO_SHOT : 0u)
+                 : down[UP] == down[DOWN] ? 0u : down[UP] ? BUTTONS_COMBO_RESET : BUTTONS_COMBO_BOOTSEL;
+    if (c != combo) {
+        combo       = c;
+        combo_start = now;
+        combo_fired = false;
+    }
+    if (combo && !combo_fired && (combo == BUTTONS_COMBO_SHOT || now - combo_start >= COMBO_US)) {
+        combo_fired = true;
+        ev |= combo == BUTTONS_COMBO_RESET ? EV_RESET : combo == BUTTONS_COMBO_BOOTSEL ? EV_BOOTSEL : EV_SHOT;
+    }
+    return ev;
+}
+
+uint buttons_combo(uint *left_ms)
+{
+    if (!combo || combo_fired) return 0;
+    const uint64_t held = time_us_64() - combo_start;
+    *left_ms = held < COMBO_US ? (uint)((COMBO_US - held) / 1000u) : 0u;
+    return combo;
+}

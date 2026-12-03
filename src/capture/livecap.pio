@@ -1,0 +1,44 @@
+; Every line: n samples of GP0-19 from the HSOUT edge (HSOUT bit 18, VSOUT 19).
+
+.program livecap
+
+.define public HS  18
+.define public CLK 20
+
+    pull block              ; n - 1, kept in OSR
+.wrap_target
+    wait 1 pin HS
+    wait 0 pin HS
+    mov x, osr
+pixels:
+    wait 1 pin CLK
+    wait 0 pin CLK
+    in pins, 20             ; autopush
+    jmp x-- pixels
+.wrap
+
+; Path B experiment: one raw word, then RGB565, two pixels per word.
+
+.program livepack
+
+.define public HS  18
+.define public CLK 20
+
+    pull block              ; n - 1
+    mov x, osr
+.wrap_target
+    wait 1 pin HS
+    wait 0 pin HS
+    in pins, 32             ; raw word, autopush
+    mov y, x
+pixel:
+    wait 1 pin CLK
+    wait 0 pin CLK
+    mov osr, pins
+    out null, 13
+    in osr, 5               ; R5..R1
+    mov osr, pins
+    out null, 1
+    in osr, 11              ; G5..G0 B5..B1, autopush every 2 pixels
+    jmp y-- pixel
+.wrap

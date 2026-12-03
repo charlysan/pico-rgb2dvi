@@ -14,4 +14,4 @@ build-docker*/
 *.dis
 scratch/
 .cache
-hardware/.history
+.history/

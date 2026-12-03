@@ -1,0 +1,6 @@
+#ifndef RGB2DVI_VERSION_H
+#define RGB2DVI_VERSION_H
+
+#define RGB2DVI_VERSION "0.0.2"
+
+#endif
