@@ -1,4 +1,5 @@
 # pico-rgb2dvi
+[![Build](https://github.com/charlysan/pico-rgb2dvi/actions/workflows/build_and_publish.yml/badge.svg)](https://github.com/charlysan/pico-rgb2dvi/actions/workflows/build_and_publish.yml)
 
 Firmware and hardware for the RP2350 that converts **analog RGB video** from
 retro computers, consoles and arcade boards to **DVI/HDMI**, live.
@@ -166,6 +167,14 @@ docker exec -it pico-sdk-rgb2dvi sh -c \
 
 Output: `build-docker/apps/rgb2dvi/rgb2dvi.uf2`. Copy it to the board in
 BOOTSEL mode.
+
+```
+~/.pico-sdk/picotool/2.3.0/picotool/picotool reboot -f -u
+cp build/apps/test/rgb2dvi_test.uf2 /Volumes/RP2350
+```
+
+You can also grab the latest build from [releases](https://github.com/charlysan/pico-rgb2dvi/releases).
+Just decompress the file and upload the .u2f file to the board.
 
 ## Hardware
 
