@@ -31,6 +31,7 @@ Using `TVP7002` and Waveshare RP2350-PiZero was [mlorenzati](https://github.com/
 - [Console](#console)
 - [Build](#build)
 - [Hardware](#hardware)
+- [Gallery](#gallery)
 - [Acknowledgements](#acknowledgements)
 - [Licence](#licence)
 
@@ -185,6 +186,11 @@ Just decompress the file and upload the .u2f file to the board.
 - An adapter board with the TVP7002, the inputs, buttons, IR receiver and
   microSD slot: KiCad project in [hardware/](./hardware/).
 - [TVP7002 datasheet](https://www.ti.com/product/TVP7002) (TI).
+
+
+## Gallery 
+
+Check the [gallery](https://github.com/charlysan/pico-rgb2dvi/docs/gallery.md) for some screenshots and videos.
 
 
 ## Acknowledgements
