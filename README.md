@@ -4,9 +4,8 @@
 Firmware and hardware for the RP2350 that converts **analog RGB video** from
 retro computers, consoles and arcade boards to **DVI/HDMI**, live.
 
-A TVP7002 digitises the video; a Waveshare RP2350-PiZero captures the
-samples with PIO, maps them to colours through quantization tables, and
-re-emits the picture as DVI using [PicoDVI](https://github.com/Wren6991/PicoDVI).
+
+The video is digitised by a TVP7002, and the samples are captured by an RP2350B microcontroller, which re-emits the picture as DVI using PicoDVI
 
 <p align="center">
   <img width="60%" src="./docs/img/pcb_3d.jpg">
@@ -32,7 +31,6 @@ Using `TVP7002` and Waveshare RP2350-PiZero was [mlorenzati](https://github.com/
 - [Console](#console)
 - [Build](#build)
 - [Hardware](#hardware)
-- [Status](#status)
 - [Acknowledgements](#acknowledgements)
 - [Licence](#licence)
 
@@ -45,7 +43,8 @@ Analog RGB with these characteristics:
 - sync as separate H and V (TTL), composite sync, or sync on green;
 - 15 kHz progressive modes (240p, 288p), pixel clocks of about 7 to 16 MHz.
 
-Tested with MiSTer FPGA cores and a real Amiga 500:
+Tested with MiSTer FPGA cores, a real Amiga 500 and some real arcade boards
+(CPS2, Mortal Kombat II):
 
 | Source | Mode | Input | Profile |
 |---|---|---|---|
@@ -53,7 +52,10 @@ Tested with MiSTer FPGA cores and a real Amiga 500:
 | MiSTer SNES core | 240p | DE-15, HV | `mister-snes` |
 | MiSTer CPS2 core | 240p | DE-15, HV | `mister-cps2` |
 | MiSTer Minimig (Amiga) core | 288p | DE-15, HV | `mister-amiga-pal` |
-| Amiga 500 (PAL) | 288p | SCART, csync on SOG | `a500-pal-real` (INI on the SD card) |
+| Amiga 500 (PAL) | 288p | SCART, csync on SOG | `a500-pal-real` |
+| CPS2 board | 240p (384 x 224) | IDC, csync on HSYNC | `cps2` |
+| Mortal Kombat II board (Midway) | 288 lines at 55 Hz (400 x 254) | IDC, csync on HSYNC | `mk2` |
+
 
 The source is detected from its timing and the matching profile applied.
 Anything else runs on `generic` and can be set up with a report (see
@@ -184,12 +186,6 @@ Just decompress the file and upload the .u2f file to the board.
   microSD slot: KiCad project in [hardware/](./hardware/).
 - [TVP7002 datasheet](https://www.ti.com/product/TVP7002) (TI).
 
-## Status
-
-Working: capture, detection, profiles and slots, OSD menu, IR remote,
-quantization tables, CRT filters, screenshots, reports, SD card import.
-Next: Auto setup on the board (phase, levels and tables from the menu),
-export of saved configs to the SD card, interlaced and 31 kHz sources.
 
 ## Acknowledgements
 
