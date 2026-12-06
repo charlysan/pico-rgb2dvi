@@ -190,7 +190,8 @@ Just decompress the file and upload the .u2f file to the board.
 
 ## Gallery 
 
-Check the [gallery](https://github.com/charlysan/pico-rgb2dvi/docs/gallery.md) for some screenshots and videos.
+Check the [gallery](https://github.com/charlysan/pico-rgb2dvi/blob/main/docs/gallery.md) for some screenshots and videos.
+
 
 
 ## Acknowledgements
