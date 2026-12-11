@@ -25,6 +25,7 @@ Using `TVP7002` and Waveshare RP2350-PiZero was [mlorenzati](https://github.com/
 - [Supported sources](#supported-sources)
 - [Inputs](#inputs)
 - [How it works](#how-it-works)
+  - [Firmware Architecture](#firmware-architecture)
 - [Using it](#using-it)
 - [Setting up a new source](#setting-up-a-new-source)
 - [SD card](#sd-card)
@@ -101,6 +102,9 @@ automatic.
   text box already TMDS-encoded when the text changes, and core1 copies it
   into the lines it covers. Screenshots and reports don't contain it.
 
+### Firmware architecture
+
+A summary of the firmware's architecture can be found [here](./docs/firmware_architecture_summary.md). I will soon add a more detaild document covering each part of the architecture in depth.
 
 ## Using it
 
@@ -181,10 +185,14 @@ Just decompress the file and upload the .u2f file to the board.
 
 ## Hardware
 
+The hardware can be built for under $70 (including rp2350-pizero, 4-layer PCB, and electronic components). I will soon include detailed documentation on the PCB design (power stage, component layout, routing constraints, etc.). I've included a [DigiKey BOM](./hardware/bom_digikey.csv) in .csv format, that can be imported as a list.
+
+Main parts:
+
 - [Waveshare RP2350-PiZero](https://www.waveshare.com/wiki/RP2350-PiZero)
-  (RP2350B, 520 KB SRAM), HDMI from its own port.
-- An adapter board with the TVP7002, the inputs, buttons, IR receiver and
-  microSD slot: KiCad project in [hardware/](./hardware/).
+  (RP2350B, 520 KB SRAM), HDMI from its own port and microSD slot.
+- 4-layer PCB adapter board with the TVP7002, video inputs, buttons and IR receiver.
+  KiCad project in [hardware/](./hardware/).
 - [TVP7002 datasheet](https://www.ti.com/product/TVP7002) (TI).
 
 
