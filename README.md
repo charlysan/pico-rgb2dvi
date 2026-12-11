@@ -185,7 +185,7 @@ Just decompress the file and upload the .u2f file to the board.
 
 ## Hardware
 
-The hardware can be built for under $70 (including rp2350-pizero, 4-layer PCB, and electronic components). I will soon include detailed documentation on the PCB design (power stage, component layout, routing constraints, etc.). I've included a [DigiKey BOM](./hardware/bom_digikey.csv) in .csv format, that can be imported as a list.
+The hardware can be built for under $70 (including rp2350-pizero, 4-layer PCB, and electronic components). I will soon include detailed documentation on the PCB design (power stage, component layout, routing constraints, etc.). I've included a [DigiKey BOM](./hardware/revA/bom_digikey.csv) in .csv format, that can be imported as a list.
 
 Main parts:
 
