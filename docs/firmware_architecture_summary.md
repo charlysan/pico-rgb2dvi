@@ -27,7 +27,7 @@ RGB in -> TVP7002 -> capture (PIO, core0) -> tables -> framebuffer -> DVI (PIO, 
 ## Clocks and cores
 
 - sysclk 252 MHz (10 x the 25.2 MHz DVI pixel clock), 1.20 V.
-- Capture runs on the TVP's DATACLK, not on sysclk.
+- Capture runs on the TVP's DATACLK, not on sysclk (main difference from pico-rgb2hdmi).
 - **core0:** main loop (console, buttons, IR, menu, detection, I2C) and
   the capture interrupt.
 - **core1:** DVI scanout only (TMDS encode, OSD box copy).
@@ -65,7 +65,7 @@ Three layers; only the first touches I2C:
    (repeated start is unreliable on this chip), timeouts, no bus traffic
    while RESETB is low.
 2. **`tvp7002_regs`:** register and field tables from
-   `agent-docs/firmware/tvp7002_regs.md`.
+   `docs/tvp7002_regs.md`.
 3. **`tvp7002`:** the API: fields read-modify-write, reset, PLL (divider,
    VCO range, charge pump), sync source (HV, csync, SOG per connector),
    input channel (SCART, IDC, DE-15), RGB or YPbPr (clamps and colour
@@ -129,8 +129,6 @@ Three layers; only the first touches I2C:
 
   4. Tables can be stored in `tables.ini` and name the set in the profile.
 
-- On the board, the tables become the lookups `rg[4096]` (R and G
-  together) and `b[64]`, so a table costs nothing per pixel.
 - Works when levels are further apart than the noise (Genesis 8, Amiga
   16 levels); SNES (32) keeps truncation.
 
