@@ -129,6 +129,8 @@ Three layers; only the first touches I2C:
 
   4. Tables can be stored in `tables.ini` and name the set in the profile.
 
+- On the board, the tables become the lookups `rg[4096]` (R and G
+  together) and `b[64]`, so a table costs nothing per pixel.
 - Works when levels are further apart than the noise (Genesis 8, Amiga
   16 levels); SNES (32) keeps truncation.
 

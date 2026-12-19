@@ -22,6 +22,7 @@ Using `TVP7002` and Waveshare RP2350-PiZero was [mlorenzati](https://github.com/
 
 ## Table of contents
 
+- [Building pico-rgb2dvi](#building-pico-rgb2dvi)
 - [Supported sources](#supported-sources)
 - [Inputs](#inputs)
 - [How it works](#how-it-works)
@@ -36,6 +37,10 @@ Using `TVP7002` and Waveshare RP2350-PiZero was [mlorenzati](https://github.com/
 - [Acknowledgements](#acknowledgements)
 - [Licence](#licence)
 
+## Building pico-rgb2dvi
+
+[Building pico-rgb2dvi](docs/building-pico-rgb2dvi.md) tells the story of the project from idea to working board: where it came from, how it was planned with the help of an LLM agent, power and 4-layer PCB design, KiCad schematic and routing, hand soldering, and the first bring-up tests on real hardware.
+
 ## Supported sources
 
 Analog RGB with these characteristics:
@@ -45,8 +50,8 @@ Analog RGB with these characteristics:
 - sync as separate H and V (TTL), composite sync, or sync on green;
 - 15 kHz progressive modes (240p, 288p), pixel clocks of about 7 to 16 MHz.
 
-Tested with MiSTer FPGA cores, a real Amiga 500 and some real arcade boards
-(CPS2, Mortal Kombat II):
+Tested with MiSTer FPGA cores, a real Amiga 500 and real arcade boards
+(CPS2, Midway and Konami):
 
 | Source | Mode | Input | Profile |
 |---|---|---|---|
@@ -54,9 +59,13 @@ Tested with MiSTer FPGA cores, a real Amiga 500 and some real arcade boards
 | MiSTer SNES core | 240p | DE-15, HV | `mister-snes` |
 | MiSTer CPS2 core | 240p | DE-15, HV | `mister-cps2` |
 | MiSTer Minimig (Amiga) core | 288p | DE-15, HV | `mister-amiga-pal` |
-| Amiga 500 (PAL) | 288p | SCART, csync on SOG | `a500-pal-real` |
-| CPS2 board | 240p (384 x 224) | IDC, csync on HSYNC | `cps2` |
-| Mortal Kombat II board (Midway) | 288 lines at 55 Hz (400 x 254) | IDC, csync on HSYNC | `mk2` |
+| Amiga 500 (PAL) | 288p | SCART, csync on SOG | `a500-pal-real` (INI on the SD card) |
+| CPS2 board | 240p (384 x 224) | IDC, csync on HSYNC | `cps2` (saved on the board) |
+| Mortal Kombat II board (Midway) | 288 lines at 55 Hz (400 x 254) | IDC, csync on HSYNC | `mk2` (INI on the SD card) |
+| Ultimate Mortal Kombat 3 board (Midway) | 288 lines at 55 Hz (400 x 254) | IDC, csync on HSYNC | `mk3u` (saved on the board) |
+| Sunset Riders board (Konami) | 264 lines at 59 Hz (288 x 224) | IDC, csync on HSYNC | `ssriders` (saved on the board) |
+| The Simpsons board (Konami) | 264 lines at 59 Hz (288 x 224) | IDC, csync on HSYNC | `simpsons` (INI, not stored yet; same timing as Sunset Riders, chosen by hand) |
+
 
 
 The source is detected from its timing and the matching profile applied.
