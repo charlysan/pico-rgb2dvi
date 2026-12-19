@@ -35,6 +35,7 @@ Using `TVP7002` and Waveshare RP2350-PiZero was [mlorenzati](https://github.com/
 - [Hardware](#hardware)
 - [Gallery](#gallery)
 - [Acknowledgements](#acknowledgements)
+- [Discussion](#discussion)
 - [Licence](#licence)
 
 ## Building pico-rgb2dvi
@@ -224,6 +225,10 @@ SD card access is [FatFs](http://elm-chan.org/fsw/ff/) by ChaN.
 Test screens: [240p Test Suite](https://github.com/ArtemioUrbina/240pTestSuite)
 by Artemio Urbina, [Amiga Test Kit](https://github.com/keirf/amiga-stuff)
 by Keir Fraser.
+
+## Discussion
+
+[VCFed](https://forum.vcfed.org/index.php?threads/pico-rgb2dvi-convert-analog-rgb-video-to-hdmi-using-rp2350-microcontroller-and-tvp7002.1260197/)
 
 ## Licence
 
